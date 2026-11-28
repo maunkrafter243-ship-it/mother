@@ -1,9 +1,7 @@
 // ================= Музыка =================
 const tracks = [
-  { title: 'Поздравление для мамы', note: 'Тёплые слова вслух', src: 'audio/pozdravlenie.mp3' },
-  { title: 'Мамин сон', note: 'Колыбельная', src: 'music/mama-son.wav' },
-  { title: 'Тёплые руки', note: 'Нежный вальс', src: 'music/teplye-ruki.wav' },
-  { title: 'Музыкальная шкатулка', note: 'Мелодия из шкатулки', src: 'music/shkatulka.wav' },
+  { title: 'Тёплые руки', note: '', src: 'music/deti-online.com_-_pesnya-o-mame (1).mp3' },
+  { title: 'mama-pervoe-slovo', note: 'Мелодия из шкатулки', src: 'music/deti-online.com_-_mama-pervoe-slovo.mp3' },
 ];
 
 const audio = new Audio();

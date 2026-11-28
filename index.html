@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>С Днём Мамы! 💛</title>
+<meta name="description" content="Тёплый сайт-поздравление для мамы: песни, детские фотографии, интересные факты и добрые слова.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%9B%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav-logo" href="#top">💛 Маме</a>
+  <div class="nav-links">
+    <a href="#letter">Поздравление</a>
+    <a href="#music">Музыка</a>
+    <a href="#photos">Фото</a>
+    <a href="#facts">Факты</a>
+    <a href="#poems">Стихи</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hearts" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <p class="badge">💛 29 ноября 2026 · День мамы</p>
+    <h1>С Днём Мамы,<br><em>мамочка!</em></h1>
+    <p class="hero-lead">Этот сайт — наш маленький подарок для тебя: нежная музыка, твои детские фотографии, интересные факты и слова, идущие от сердца.</p>
+    <div class="hero-btns">
+      <a class="btn btn-main" href="#letter">💌 Читать поздравление</a>
+      <button class="btn btn-ghost" id="heroPlay">🎵 Включить музыку</button>
+    </div>
+  </div>
+  <a class="scroll-hint" href="#letter">вниз ↓</a>
+</header>
+
+<main>
+
+  <section class="section" id="letter">
+    <h2 class="section-title">Дорогая <em>мама…</em></h2>
+    <div class="letter-card reveal">
+      <p>В этот день хочется сказать самые простые и самые важные слова: <strong>спасибо</strong>.</p>
+      <p>Спасибо за твоё тепло, за твои руки, за твоё терпение и за твою веру в нас. Ты умеешь превращать обычный день в маленький праздник, а наш дом — в самое уютное место на земле.</p>
+      <p>Мы хотим, чтобы ты улыбалась каждый день, чтобы у тебя было много здоровья, спокойствия и радости. Ты — наша самая любимая, самая добрая и самая лучшая мама на свете.</p>
+      <p class="letter-fin">С Днём мамы, мамочка! 💐</p>
+      <p class="signature">С любовью, твои дети</p>
+    </div>
+  </section>
+
+  <section class="section" id="music">
+    <h2 class="section-title">Песни для <em>мамы</em></h2>
+    <p class="section-lead">Нажми ▶ — и дома станет теплее.</p>
+    <div class="player reveal">
+      <div class="player-top">
+        <div class="disc" aria-hidden="true">🎵</div>
+        <div class="now">
+          <p class="now-label">Сейчас играет</p>
+          <p class="now-title" id="nowTitle">Поздравление для мамы</p>
+          <p class="now-note" id="nowNote">Тёплые слова вслух</p>
+        </div>
+      </div>
+      <div class="progress-row">
+        <span id="curTime">0:00</span>
+        <input type="range" id="progress" min="0" max="100" value="0" aria-label="Позиция">
+        <span id="durTime">0:00</span>
+      </div>
+      <div class="controls">
+        <button class="ctrl" id="prevBtn" aria-label="Предыдущая">⏮</button>
+        <button class="ctrl ctrl-main" id="playBtn" aria-label="Играть">▶</button>
+        <button class="ctrl" id="nextBtn" aria-label="Следующая">⏭</button>
+        <div class="volume">
+          <span>🔊</span>
+          <input type="range" id="volume" min="0" max="100" value="80" aria-label="Громкость">
+        </div>
+      </div>
+      <ul class="playlist" id="playlist"></ul>
+    </div>
+    <div class="more-songs reveal">
+      <h3>Ещё песни, которые мама любит</h3>
+      <div class="chips">
+        <a class="chip" href="https://www.youtube.com/results?search_query=Валентина+Толкунёва+Мама+дорогая+мама" target="_blank" rel="noopener">🎧 «Мама, дорогая, мама»</a>
+        <a class="chip" href="https://www.youtube.com/results?search_query=Николай+Басков+Спасибо+тебе+мама" target="_blank" rel="noopener">🎧 «Спасибо тебе, мама»</a>
+        <a class="chip" href="https://www.youtube.com/results?search_query=лучшие+песни+о+маме" target="_blank" rel="noopener">🎧 Песни о маме</a>
+        <a class="chip" href="https://www.youtube.com/results?search_query=колыбельная+для+мамы" target="_blank" rel="noopener">🎧 Колыбельная маме</a>
+      </div>
+      <p class="hint">💡 Хочешь другие песни? Положи mp3-файлы в папку <code>music/</code> и добавь их в список <code>tracks</code> в <code>js/script.js</code>.</p>
+    </div>
+  </section>
+
+  <section class="section" id="photos">
+    <h2 class="section-title">Мама в <em>детстве</em></h2>
+    <p class="section-lead">Пять тёплых моментов из детства — и в каждом видно, какая ты чудесная.</p>
+    <div class="gallery">
+      <figure class="shot reveal"><img src="photos/mom1.png" alt="Мама в детстве с розой и бантами"><figcaption>С розой и большими бантами</figcaption></figure>
+      <figure class="shot reveal"><img src="photos/mom2.jpg" alt="Мама в детстве на Новый год"><figcaption>Новогоднее чудо</figcaption></figure>
+      <figure class="shot reveal"><img src="photos/mom3.jpg" alt="Мама в детстве, праздничный портрет"><figcaption>Праздничный портрет</figcaption></figure>
+      <figure class="shot reveal"><img src="photos/mom4.jpg" alt="Мама в детстве улыбается"><figcaption>Самая милая улыбка</figcaption></figure>
+      <figure class="shot reveal"><img src="photos/mom5.jpg" alt="Мама в детстве с букетом"><figcaption>1 сентября с букетом</figcaption></figure>
+    </div>
+    <p class="hint center">💛 Нажми на фото, чтобы рассмотреть поближе.</p>
+  </section>
+
+  <section class="section" id="facts">
+    <h2 class="section-title">Интересные <em>факты</em></h2>
+    <p class="section-lead">Немного удивительного о мамах и празднике в их честь.</p>
+    <div class="facts-grid">
+      <div class="fact reveal"><span class="fact-emoji">🗓</span><p>В России День мамы отмечают в последнее воскресенье ноября — с 1998 года. В 2026-м это <strong>29 ноября</strong>.</p></div>
+      <div class="fact reveal"><span class="fact-emoji">👶</span><p>Слово «мама» почти одинаково звучит во всех языках мира: звук «м» — самый лёгкий для младенца.</p></div>
+      <div class="fact reveal"><span class="fact-emoji">🌸</span><p>Символ Дня матери — гвоздика. Анна Джарвис, основавшая праздник в 1908 году, подарила гвоздики в память о своей маме.</p></div>
+      <div class="fact reveal"><span class="fact-emoji">💛</span><p>Малыши узнают голос мамы ещё до рождения — и сразу после рождения отличают его от всех остальных.</p></div>
+      <div class="fact reveal"><span class="fact-emoji">🤗</span><p>Объятия с мамой повышают уровень окситоцина — гормона, который снижает стресс и дарит чувство покоя.</p></div>
+      <div class="fact reveal"><span class="fact-emoji">❤️</span><p>Во время беременности сердце мамы перекачивает почти в полтора раза больше крови, чем обычно.</p></div>
+      <div class="fact reveal"><span class="fact-emoji">🏛</span><p>В Древней Греции и Риме были праздники в честь матерей богов — Кибелы и Реи.</p></div>
+      <div class="fact reveal"><span class="fact-emoji">😊</span><p>По подсчётам учёных, молодые мамы теряют до 700 часов сна за первый год жизни малыша — и всё равно каждое утро встречают с улыбкой.</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="poems">
+    <h2 class="section-title">Тёплые <em>слова</em></h2>
+    <p class="section-lead">Несколько стихов — специально для тебя.</p>
+    <div class="poems-grid">
+      <div class="poem reveal">
+        <p>Спасибо, мама, за твои руки,<br>Что укрывали от любой беды,<br>За добрые и мудрые науки,<br>За тёплый свет родной звезды.</p>
+      </div>
+      <div class="poem reveal">
+        <p>Мама — это утро, полное света,<br>Мама — это пирог у окна,<br>Мама — это нежное «Где ты?»,<br>Что согревает нас, словно весна.</p>
+      </div>
+      <div class="poem reveal">
+        <p>Пусть глаза твои сияют счастьем,<br>Пусть усталость уйдёт навсегда,<br>Пусть здоровье, любовь и удача<br>Наполняют наш дом и года.</p>
+      </div>
+      <div class="poem reveal">
+        <p>Ты — наше солнце в дождливый день,<br>Ты — наша пристань, наш тихий дом.<br>За всё, что делаешь каждый день,<br>Спасибо, мамочка, мы любим!</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="finale" id="finale">
+    <div class="hearts" aria-hidden="true"></div>
+    <h2>С праздником, <em>мама!</em></h2>
+    <p>Мы тебя очень любим 💛</p>
+    <button class="btn btn-main" id="heartBtn">Подарить сердечко ❤</button>
+  </section>
+
+</main>
+
+<footer>
+  <p>Сделано с любовью для мамы · День мамы · 29 ноября 2026</p>
+</footer>
+
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" id="lbClose" aria-label="Закрыть">✕</button>
+  <img id="lbImg" src="" alt="">
+  <p id="lbCap"></p>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>

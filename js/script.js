@@ -1,3 +1,36 @@
+// ================= Конфетти =================
+const CONFETTI_COLORS = ['#e08098', '#c25c78', '#d9a441', '#f6b7c6', '#8fd3f4', '#f9a8d4', '#ffe08a', '#ffffff'];
+
+function confettiBurst(count = 60, originX = null) {
+  const layer = document.getElementById('confettiLayer');
+  for (let i = 0; i < count; i++) {
+    const p = document.createElement('i');
+    p.className = 'confetti-piece';
+    p.style.background = CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)];
+    const startX = originX === null
+      ? Math.random() * window.innerWidth
+      : originX + (Math.random() * 280 - 140);
+    p.style.left = Math.max(0, startX) + 'px';
+    p.style.animationDuration = (2.8 + Math.random() * 2.8) + 's';
+    p.style.animationDelay = (Math.random() * 0.7) + 's';
+    p.style.width = (7 + Math.random() * 9) + 'px';
+    p.style.height = (10 + Math.random() * 13) + 'px';
+    if (Math.random() > 0.5) p.style.borderRadius = '50%';
+    layer.appendChild(p);
+    setTimeout(() => p.remove(), 7000);
+  }
+}
+
+// приветственное конфетти при открытии
+window.addEventListener('load', () => confettiBurst(70));
+
+document.getElementById('heroConfettiBtn').addEventListener('click', (e) => {
+  confettiBurst(110, e.clientX);
+});
+document.getElementById('finaleConfettiBtn').addEventListener('click', (e) => {
+  confettiBurst(110, e.clientX);
+});
+
 // ================= Музыка =================
 const tracks = [
   { title: 'Поздравление для мамы', note: 'Тёплые слова вслух', src: 'audio/pozdravlenie.mp3' },
@@ -99,7 +132,61 @@ document.getElementById('heroPlay').addEventListener('click', () => {
 
 load(0, false);
 
-// ================= Сердечки =================
+// ================= Пожелания =================
+const wishes = [
+  'Здоровья крепкого, бодрости и сил — на сто лет вперёд! 💪',
+  'Пусть глаза всегда сияют счастьем, а улыбка никогда не гаснет! ✨',
+  'Пусть каждый день приносит радость, цветы и приятные сюрпризы! 💐',
+  'Пусть сбудется самое заветное желание — то самое, о котором мечтаешь! 🌟',
+  'Тепла, уюта, гармонии и любви — в каждый твой день! 🏡',
+  'Пусть усталость уйдёт навсегда, а на смену придёт лёгкость и вдохновение! 🦋',
+  'Новых путешествий, ярких впечатлений и восторга от жизни! ✈️',
+  'Мы всегда рядом, мы тебя очень любим и гордимся тобой! 💖',
+];
+const wheelLabels = ['Здоровье', 'Счастье', 'Сюрпризы', 'Мечта', 'Уют', 'Лёгкость', 'Вдохновение', 'Любовь'];
+
+// ================= Подарок =================
+const giftBtn = document.getElementById('giftBtn');
+const giftCard = document.getElementById('giftCard');
+const giftWish = document.getElementById('giftWish');
+
+function openGift() {
+  giftBtn.classList.remove('open');
+  void giftBtn.offsetWidth; // перезапуск анимации
+  giftBtn.classList.add('open');
+  giftWish.textContent = wishes[Math.floor(Math.random() * wishes.length)];
+  giftCard.classList.add('show');
+  const r = giftBtn.getBoundingClientRect();
+  confettiBurst(50, r.left + r.width / 2);
+}
+giftBtn.addEventListener('click', openGift);
+document.getElementById('giftAgain').addEventListener('click', openGift);
+
+// ================= Колесо пожеланий =================
+const wheel = document.getElementById('wheel');
+const wheelResult = document.getElementById('wheelResult');
+const spinBtn = document.getElementById('spinBtn');
+let rotation = 0;
+let spinning = false;
+
+spinBtn.addEventListener('click', () => {
+  if (spinning) return;
+  spinning = true;
+  spinBtn.disabled = true;
+  wheelResult.textContent = '';
+  rotation += 360 * 5 + Math.floor(Math.random() * 360);
+  wheel.style.transform = `rotate(${rotation}deg)`;
+  setTimeout(() => {
+    const topAngle = (360 - (rotation % 360)) % 360;
+    const sector = Math.floor(topAngle / 45) % 8;
+    wheelResult.textContent = `${wheelLabels[sector]}: ${wishes[sector]}`;
+    confettiBurst(40);
+    spinning = false;
+    spinBtn.disabled = false;
+  }, 4300);
+});
+
+// ================= Финал: сердечки и торт =================
 const HEART_CHARS = ['❤', '💗', '🩷', '💛', '🌸'];
 
 function spawnHearts(container, count) {
@@ -119,7 +206,7 @@ document.querySelectorAll('.hero .hearts, .finale .hearts').forEach((c) => {
   spawnHearts(c, 16);
 });
 
-document.getElementById('heartBtn').addEventListener('click', () => {
+document.getElementById('heartBtn').addEventListener('click', (e) => {
   const c = document.querySelector('.finale .hearts');
   for (let i = 0; i < 10; i++) {
     const s = document.createElement('span');
@@ -132,6 +219,12 @@ document.getElementById('heartBtn').addEventListener('click', () => {
     c.appendChild(s);
     setTimeout(() => s.remove(), 5000);
   }
+  confettiBurst(30, e.clientX);
+});
+
+document.getElementById('cakeBtn').addEventListener('click', (e) => {
+  confettiBurst(60, e.clientX);
+  document.getElementById('finaleWish').textContent = '✨ Мама загадала желание — оно точно сбудется! ✨';
 });
 
 // ================= Лайтбокс =================
@@ -154,7 +247,7 @@ document.getElementById('lbClose').addEventListener('click', closeLightbox);
 lightbox.addEventListener('click', (e) => { if (e.target !== lbImg) closeLightbox(); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
 
-// ================= Появление при скролле ================= */
+// ================= Появление при скролле =================
 const io = new IntersectionObserver((entries) => {
   entries.forEach((en) => {
     if (en.isIntersecting) {

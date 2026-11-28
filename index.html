@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>С Днём Мамы! 💛</title>
-<meta name="description" content="Тёплый сайт-поздравление для мамы: песни, детские фотографии, интересные факты и добрые слова.">
+<meta name="description" content="Яркий сайт-поздравление для мамы: музыка, детские фотографии, сюрпризы, колесо пожеланий и добрые слова.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%9B%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,13 +13,15 @@
 </head>
 <body>
 
+<div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+
 <nav class="nav">
   <a class="nav-logo" href="#top">💛 Маме</a>
   <div class="nav-links">
     <a href="#letter">Поздравление</a>
     <a href="#music">Музыка</a>
     <a href="#photos">Фото</a>
-    <a href="#facts">Факты</a>
+    <a href="#surprises">Сюрпризы</a>
     <a href="#poems">Стихи</a>
   </div>
 </nav>
@@ -27,28 +29,51 @@
 <header class="hero" id="top">
   <div class="hearts" aria-hidden="true"></div>
   <div class="hero-inner">
-    <p class="badge">💛 29 ноября 2026 · День мамы</p>
+    <p class="badge">🎉 29 ноября 2026 · День мамы</p>
     <h1>С Днём Мамы,<br><em>мамочка!</em></h1>
-    <p class="hero-lead">Этот сайт — наш маленький подарок для тебя: нежная музыка, твои детские фотографии, интересные факты и слова, идущие от сердца.</p>
+    <p class="hero-lead">Это твой маленький праздник: тёплая музыка, твои детские фотографии, сюрпризы и слова, идущие от самого сердца.</p>
     <div class="hero-btns">
-      <a class="btn btn-main" href="#letter">💌 Читать поздравление</a>
+      <a class="btn btn-main" href="#letter">💌 Открыть поздравление</a>
       <button class="btn btn-ghost" id="heroPlay">🎵 Включить музыку</button>
+      <button class="btn btn-ghost" id="heroConfettiBtn">🎊 Бах, конфетти!</button>
     </div>
   </div>
   <a class="scroll-hint" href="#letter">вниз ↓</a>
 </header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>С ДНЁМ МАМЫ 💛 МАМОЧКА, МЫ ТЕБЯ ЛЮБИМ 💐 ТЫ САМАЯ ЛУЧШАЯ 💖 С ДНЁМ МАМЫ 💛 МАМОЧКА, МЫ ТЕБЯ ЛЮБИМ 💐 ТЫ САМАЯ ЛУЧШАЯ 💖&nbsp;</span>
+    <span>С ДНЁМ МАМЫ 💛 МАМОЧКА, МЫ ТЕБЯ ЛЮБИМ 💐 ТЫ САМАЯ ЛУЧШАЯ 💖 С ДНЁМ МАМЫ 💛 МАМОЧКА, МЫ ТЕБЯ ЛЮБИМ 💐 ТЫ САМАЯ ЛУЧШАЯ 💖&nbsp;</span>
+  </div>
+</div>
 
 <main>
 
   <section class="section" id="letter">
     <h2 class="section-title">Дорогая <em>мама…</em></h2>
     <div class="letter-card reveal">
-      <p>В этот день хочется сказать самые простые и самые важные слова: <strong>спасибо</strong>.</p>
-      <p>Спасибо за твоё тепло, за твои руки, за твоё терпение и за твою веру в нас. Ты умеешь превращать обычный день в маленький праздник, а наш дом — в самое уютное место на земле.</p>
-      <p>Мы хотим, чтобы ты улыбалась каждый день, чтобы у тебя было много здоровья, спокойствия и радости. Ты — наша самая любимая, самая добрая и самая лучшая мама на свете.</p>
+      <p class="letter-hello">Сегодня твой день — и мы хотим сказать тебе всё, что обычно так не хватает времени сказать.</p>
+      <p>Спасибо за твоё тепло, за твои руки, за твоё терпение и за твою веру в нас. За то, что ты умеешь превращать обычный день в маленький праздник, а наш дом — в самое уютное место на земле. За твои «будь осторожен», за твой пирог в воскресенье, за твои советы и бесконечную любовь.</p>
+      <p>Мы хотим, чтобы ты улыбалась каждый день, чтобы у тебя было много здоровья, спокойствия и радости. Ты — наша самая любимая, самая добрая и самая лучшая мама на свете!</p>
+      <p class="letter-big">Мы тебя очень любим! 💖</p>
       <p class="letter-fin">С Днём мамы, мамочка! 💐</p>
       <p class="signature">С любовью, твои дети</p>
     </div>
+
+    <h3 class="sub-title reveal">10 причин, почему ты — лучшая мама</h3>
+    <ol class="reasons reveal">
+      <li>Потому что твои объятия лечат лучше всяких лекарств.</li>
+      <li>Потому что ты всегда чувствуешь, когда мне грустно.</li>
+      <li>Потому что твой пирог вкуснее любого торта из кафе.</li>
+      <li>Потому что ты веришь в нас даже сильнее, чем мы сами.</li>
+      <li>Потому что в твоём доме всегда тепло и пахнет детством.</li>
+      <li>Потому что ты умеешь превращать обычный день в праздник.</li>
+      <li>Потому что твой смех — самый любимый звук на свете.</li>
+      <li>Потому что с тобой не страшна никакая беда.</li>
+      <li>Потому что ты даёшь нам самые главные в жизни советы.</li>
+      <li>Потому что ты — просто ты, и лучше тебя нет на свете!</li>
+    </ol>
   </section>
 
   <section class="section" id="music">
@@ -95,27 +120,49 @@
     <h2 class="section-title">Мама в <em>детстве</em></h2>
     <p class="section-lead">Пять тёплых моментов из детства — и в каждом видно, какая ты чудесная.</p>
     <div class="gallery">
-      <figure class="shot reveal"><img src="photos/mom1.png" alt="Мама в детстве с розой и бантами"><figcaption>С розой и большими бантами</figcaption></figure>
-      <figure class="shot reveal"><img src="photos/mom2.jpg" alt="Мама в детстве на Новый год"><figcaption>Новогоднее чудо</figcaption></figure>
-      <figure class="shot reveal"><img src="photos/mom3.jpg" alt="Мама в детстве, праздничный портрет"><figcaption>Праздничный портрет</figcaption></figure>
-      <figure class="shot reveal"><img src="photos/mom4.jpg" alt="Мама в детстве улыбается"><figcaption>Самая милая улыбка</figcaption></figure>
-      <figure class="shot reveal"><img src="photos/mom5.jpg" alt="Мама в детстве с букетом"><figcaption>1 сентября с букетом</figcaption></figure>
+      <figure class="shot reveal"><img src="photos/mom1.png" alt="Мама в детстве с розой и бантами"><figcaption>С розой и большими бантами 🌹</figcaption></figure>
+      <figure class="shot reveal"><img src="photos/mom2.jpg" alt="Мама в детстве на Новый год"><figcaption>Новогоднее чудо 🎄</figcaption></figure>
+      <figure class="shot reveal"><img src="photos/mom3.jpg" alt="Мама в детстве, праздничный портрет"><figcaption>Праздничный портрет 🕯</figcaption></figure>
+      <figure class="shot reveal"><img src="photos/mom4.jpg" alt="Мама в детстве улыбается"><figcaption>Самая милая улыбка 😊</figcaption></figure>
+      <figure class="shot reveal"><img src="photos/mom5.jpg" alt="Мама в детстве с букетом"><figcaption>1 сентября с букетом 💐</figcaption></figure>
     </div>
     <p class="hint center">💛 Нажми на фото, чтобы рассмотреть поближе.</p>
   </section>
 
-  <section class="section" id="facts">
-    <h2 class="section-title">Интересные <em>факты</em></h2>
-    <p class="section-lead">Немного удивительного о мамах и празднике в их честь.</p>
-    <div class="facts-grid">
-      <div class="fact reveal"><span class="fact-emoji">🗓</span><p>В России День мамы отмечают в последнее воскресенье ноября — с 1998 года. В 2026-м это <strong>29 ноября</strong>.</p></div>
-      <div class="fact reveal"><span class="fact-emoji">👶</span><p>Слово «мама» почти одинаково звучит во всех языках мира: звук «м» — самый лёгкий для младенца.</p></div>
-      <div class="fact reveal"><span class="fact-emoji">🌸</span><p>Символ Дня матери — гвоздика. Анна Джарвис, основавшая праздник в 1908 году, подарила гвоздики в память о своей маме.</p></div>
-      <div class="fact reveal"><span class="fact-emoji">💛</span><p>Малыши узнают голос мамы ещё до рождения — и сразу после рождения отличают его от всех остальных.</p></div>
-      <div class="fact reveal"><span class="fact-emoji">🤗</span><p>Объятия с мамой повышают уровень окситоцина — гормона, который снижает стресс и дарит чувство покоя.</p></div>
-      <div class="fact reveal"><span class="fact-emoji">❤️</span><p>Во время беременности сердце мамы перекачивает почти в полтора раза больше крови, чем обычно.</p></div>
-      <div class="fact reveal"><span class="fact-emoji">🏛</span><p>В Древней Греции и Риме были праздники в честь матерей богов — Кибелы и Реи.</p></div>
-      <div class="fact reveal"><span class="fact-emoji">😊</span><p>По подсчётам учёных, молодые мамы теряют до 700 часов сна за первый год жизни малыша — и всё равно каждое утро встречают с улыбкой.</p></div>
+  <section class="section" id="surprises">
+    <h2 class="section-title">Сюрпризы для <em>мамы</em></h2>
+    <p class="section-lead">Здесь всё можно трогать, крутить и открывать — сегодня праздник!</p>
+    <div class="fun-grid">
+      <div class="fun-card reveal">
+        <h3>🎁 Открой подарок</h3>
+        <p class="fun-hint">Нажми на подарок — внутри спрятано пожелание</p>
+        <button class="gift" id="giftBtn" aria-label="Открыть подарок">🎁</button>
+        <div class="gift-card" id="giftCard">
+          <p id="giftWish"></p>
+          <button class="btn btn-ghost btn-small" id="giftAgain">Ещё сюрприз ✨</button>
+        </div>
+      </div>
+      <div class="fun-card reveal">
+        <h3>🎡 Колесо пожеланий</h3>
+        <p class="fun-hint">Крути — и узнай, что маме желают сегодня</p>
+        <div class="wheel-wrap">
+          <div class="wheel" id="wheel">
+            <div class="wheel-labels">
+              <span style="--a:22.5">Здоровье</span>
+              <span style="--a:67.5">Счастье</span>
+              <span style="--a:112.5">Сюрпризы</span>
+              <span style="--a:157.5">Мечта</span>
+              <span style="--a:202.5">Уют</span>
+              <span style="--a:247.5">Лёгкость</span>
+              <span style="--a:292.5">Вдохновение</span>
+              <span style="--a:337.5">Любовь</span>
+            </div>
+          </div>
+          <div class="wheel-pin"></div>
+        </div>
+        <button class="btn btn-main btn-small" id="spinBtn">Крутить 🎯</button>
+        <div class="wheel-result" id="wheelResult"></div>
+      </div>
     </div>
   </section>
 
@@ -140,9 +187,15 @@
 
   <section class="finale" id="finale">
     <div class="hearts" aria-hidden="true"></div>
+    <p class="finale-cake">🎂</p>
     <h2>С праздником, <em>мама!</em></h2>
     <p>Мы тебя очень любим 💛</p>
-    <button class="btn btn-main" id="heartBtn">Подарить сердечко ❤</button>
+    <div class="hero-btns">
+      <button class="btn btn-main" id="heartBtn">Подарить сердечко ❤</button>
+      <button class="btn btn-ghost" id="cakeBtn">Подуть на свечи 🎂</button>
+      <button class="btn btn-ghost" id="finaleConfettiBtn">🎊 Конфетти!</button>
+    </div>
+    <p class="finale-wish" id="finaleWish"></p>
   </section>
 
 </main>
